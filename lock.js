@@ -44,7 +44,7 @@
 
   let list=null;
   async function load(){
-    try{const r=await fetch('codes.json',{cache:'no-store'});if(!r.ok)throw 0;list=await r.json();return true}
+    try{const r=await fetch('codes.json',{cache:'no-store'});if(!r.ok)throw 0;list=await r.json();if(box&&list.contact)box.querySelector('#lkC').textContent='Нет кода? '+list.contact;return true}
     catch(e){return false}
   }
   async function check(c,fresh){
@@ -55,7 +55,7 @@
 
   (async()=>{
     const saved=get();
-    if(!saved){show();return}
+    if(!saved){show();load();return}
     if(!await load())return; // нет интернета — пускаем того, кто уже входил
     const r=await check(saved);
     if(r==='bad'){set(null);show('Доступ по этому коду отключён. Обратитесь к владельцу сервиса.')}
