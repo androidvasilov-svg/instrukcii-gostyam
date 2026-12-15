@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Инструкции гостям</title>
+<meta name="theme-color" content="#36745a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--g:#36745a;--o:#94592c;--bg:#f2f1ee;--card:#fff;--ink:#1b1b1b;--mut:#6b6b6b;--line:#dddad3;--tg:#3d7ab0;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 16px;background:#e7e4dd}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+header{background:var(--g);color:#fff;padding:14px 18px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header h1{font-size:22px;margin:0;flex:1;line-height:1.15}
+header button{background:rgba(255,255,255,.16);color:#fff;min-height:44px;padding:8px 14px;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
+.hide{display:none!important}
+.big{width:100%;font-size:22px;font-weight:700;padding:18px;border-radius:22px}
+.after{background:var(--o);color:#fff;margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 56px 64px;gap:8px;margin:10px 0}
+.row .nm{background:var(--card);text-align:left;font-size:19px;font-weight:600;border:1px solid var(--line)}
+.row .nm small{color:var(--mut);font-weight:400;font-size:15px;margin-left:6px;white-space:nowrap}
+.row .eye{background:var(--card);border:1px solid var(--line);font-size:22px;padding:0}
+.row .snd{background:var(--tg);color:#fff;font-weight:700;padding:0;font-size:15px}
+.add{width:100%;background:transparent;border:2px dashed #b9b4aa;color:var(--mut);margin-top:6px}
+.note{color:var(--mut);font-size:14px;margin:18px 4px}
+h2{font-size:26px;line-height:1.15;margin:4px 0 6px}
+.step{color:var(--mut);font-size:14px;margin:0 0 4px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);transition:width .2s}
+label{display:block;margin:14px 0 4px;font-weight:600;font-size:15px}
+label span{font-weight:400;color:var(--mut)}
+input,textarea{width:100%;border:1px solid #c9c4ba;border-radius:12px;padding:12px;background:#fff;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+.nav button{flex:1;max-width:306px}
+.pri{background:var(--g);color:#fff;font-weight:700}
+.danger{background:transparent;color:#a33;border:1px solid #e3b9b9;width:100%;margin-top:28px}
+.media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.media div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#222}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.media b{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 6px;border-radius:6px;font-weight:400}
+.media button{position:absolute;min-height:36px;width:36px;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:16px}
+.media .x{top:4px;right:4px}.media .l{top:4px;left:4px}
+.pick{width:100%;background:#fff;border:2px dashed var(--g);color:var(--g);font-weight:600}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:#fff;width:100%;max-width:640px;border-radius:24px 24px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:21px}
+.sheet .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.sheet button{width:100%;margin-top:10px}
+.s1{background:var(--tg);color:#fff;font-weight:700}
+.s2{background:var(--g);color:#fff;font-weight:700}
+.pv{white-space:pre-wrap;background:#effae9;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;font-size:15px;max-width:90vw}
+.welcome{background:#fff;border-radius:22px;padding:22px 18px;margin-top:8px}
+.cnt{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0}
+.cnt button{width:64px;height:64px;border-radius:50%;font-size:30px;padding:0}
+.cnt output{font-size:44px;font-weight:700;min-width:60px;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">Инструкции гостям</h1><button id="menuBtn" type="button">Ещё</button></header>
+<main>
+  <section id="home" class="hide">
+    <button id="afterBtn" class="big after" type="button">🏠 После выезда</button>
+    <div id="list"></div>
+    <button id="addBtn" class="add" type="button">+ Добавить квартиру</button>
+    <p class="note">Нажмите на название квартиры, чтобы изменить инструкцию. 👁 — посмотреть, как увидит гость. «Отпр.» — отправить в Макс или Telegram.</p>
+  </section>
+
+  <section id="welcome" class="hide">
+    <div class="welcome">
+      <h2>Соберём инструкции для гостей</h2>
+      <p>Я задам вопросы по каждой квартире: адрес, как войти, коды, Wi-Fi, правила, фото и видео. Потом всё будет здесь — одна кнопка на квартиру, отправка в Макс или Telegram.</p>
+      <label for="cntOut" style="text-align:center">Сколько у вас квартир?</label>
+      <div class="cnt"><button id="cMinus" type="button" aria-label="Меньше">−</button><output id="cntOut">1</output><button id="cPlus" type="button" aria-label="Больше">+</button></div>
+      <button id="startBtn" class="big pri" type="button">Начать</button>
+      <p class="note">Всё хранится только в этом телефоне. Чтобы перенести на другой телефон — «Ещё» → «Сохранить копию».</p>
+    </div>
+  </section>
+
+  <section id="wiz" class="hide">
+    <p class="step" id="wStep"></p>
+    <div class="bar"><i id="wBar"></i></div>
+    <div id="wBody"></div>
+  </section>
+</main>
+<nav class="nav hide" id="wNav"><button id="wBack" type="button">Назад</button><button id="wNext" class="pri" type="button">Далее</button></nav>
+<input type="file" id="filePick" accept="image/*,video/*" multiple class="hide">
+<input type="file" id="restorePick" accept=".json,application/json" class="hide">
+<div id="sheet" class="sheet hide"><div id="sheetBody"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)};
+
+/* ---------- хранилище (IndexedDB, файлы хранятся как Blob) ---------- */
+let db;
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('instrukcii',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const dbGet=k=>new Promise((ok,no)=>{const r=db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const dbPut=(k,v)=>new Promise((ok,no)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)});
+let S={apts:[],after:{text:'',media:[]},setup:false};
+const save=()=>dbPut('state',S).catch(e=>toast('Не удалось сохранить: '+e.message));
+
+/* ---------- вопросы мастера ---------- */
+const PAGES=[
+ {t:'Адрес',f:[
+  ['name','Как подписать кнопку','например, «Белинского 34»'],
+  ['addr','Адрес','улица, дом, город'],
+  ['row3'],
+  ['map','Ссылка на карту','скопируйте из Яндекс Карт','url']]},
+ {t:'Как попасть в квартиру',f:[
+  ['yard','Вход во двор / в подъезд','например: позвонить — откроют ворота','area'],
+  ['intercom','Домофон','что набрать'],
+  ['safe','Код сейф-бокса или где ключи',''],
+  ['safeWhere','Где сейф-бокс','например: справа от двери','area']]},
+ {t:'Заселение и связь',f:[
+  ['checkin','Заезд с','например, 14:00'],
+  ['checkout','Выезд до','например, 12:00'],
+  ['wifi','Wi-Fi: сеть',''],
+  ['wifiPass','Wi-Fi: пароль',''],
+  ['phone','Телефон, если что-то не получается','','tel']]},
+ {t:'Залог и правила',f:[
+  ['deposit','Залог','сумма и как оплатить, когда вернём','area'],
+  ['rules','Правила','например: не курить, тишина после 23:00','area'],
+  ['extra','Что ещё написать гостю','парковка, магазин рядом, ссылки','area']]},
+ {t:'Фото и видео',media:true},
+ {t:'Проверьте сообщение',final:true}
+];
+
+function buildText(a){
+ const f=a.f||{},L=[];
+ let first=[f.addr||a.name];
+ if(f.apt)first.push('квартира № '+f.apt);
+ if(f.entr)first.push('подъезд '+f.entr);
+ if(f.floor)first.push(f.floor+' этаж');
+ L.push(first.filter(Boolean).join(', '));
+ if(f.map)L.push(f.map);
+ L.push('');
+ if(f.yard)L.push('Вход: '+f.yard);
+ if(f.intercom)L.push('Домофон: '+f.intercom);
+ if(f.safe)L.push('Код сейф-бокса: '+f.safe);
+ if(f.safeWhere)L.push('Сейф-бокс: '+f.safeWhere);
+ if(f.checkin||f.checkout){const t=[f.checkin&&'заезд с '+f.checkin,f.checkout&&'выезд до '+f.checkout].filter(Boolean).join(', ');L.push(t[0].toUpperCase()+t.slice(1))}
+ if(f.wifi)L.push('Wi-Fi: '+f.wifi+(f.wifiPass?', пароль: '+f.wifiPass:''));
+ if(f.phone)L.push('Если что-то не получается — звоните: '+f.phone);
+ if(f.deposit)L.push('','Залог: '+f.deposit);
+ if(f.rules)L.push('','Правила: '+f.rules);
+ if(f.extra)L.push('',f.extra);
+ return L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+const textOf=a=>a.edited?a.text:buildText(a);
+const DEFAULT_AFTER='Спасибо, что остановились у нас! Надеемся, вам всё понравилось.\n\nПеред выездом, пожалуйста:\n— оставьте ключи в сейф-боксе;\n— выключите свет и закройте окна;\n— сложите мусор в пакет.\n\nБудем очень благодарны за отзыв — он нам очень помогает. Ждём вас снова!';
+
+/* ---------- главный экран ---------- */
+function show(id){for(const s of ['home','welcome','wiz'])$(s).classList.toggle('hide',s!==id);$('wNav').classList.toggle('hide',id!=='wiz');window.scrollTo(0,0)}
+function renderHome(){
+ $('ttl').textContent='Инструкции гостям';
+ $('afterBtn').textContent='🏠 После выезда'+(S.after.media.length?'  📎 '+S.after.media.length:'');
+ $('list').innerHTML=S.apts.map((a,i)=>`<div class="row"><button class="nm" data-e="${i}" type="button">${esc(a.name||'Квартира '+(i+1))}${a.media.length?`<small>📎 ${a.media.length}</small>`:''}</button><button class="eye" data-v="${i}" type="button" aria-label="Посмотреть">👁</button><button class="snd" data-s="${i}" type="button">Отпр.</button></div>`).join('');
+ show('home');
+}
+$('list').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e)startWizard([+b.dataset.e]);
+ if(b.dataset.v)preview(S.apts[+b.dataset.v]);
+ if(b.dataset.s)sendSheet(S.apts[+b.dataset.s]);
+});
+$('addBtn').onclick=()=>{S.apts.push(newApt());save();startWizard([S.apts.length-1])};
+$('afterBtn').onclick=()=>sendSheet(null);
+const newApt=()=>({id:uid(),name:'',f:{},media:[],text:'',edited:false});
+
+/* ---------- первый запуск ---------- */
+let cnt=1;
+$('cMinus').onclick=()=>{cnt=Math.max(1,cnt-1);$('cntOut').textContent=cnt};
+$('cPlus').onclick=()=>{cnt=Math.min(40,cnt+1);$('cntOut').textContent=cnt};
+$('startBtn').onclick=()=>{
+ while(S.apts.length<cnt)S.apts.push(newApt());
+ save();startWizard(S.apts.map((_,i)=>i),true);
+};
+
+/* ---------- мастер ---------- */
+let W=null; // {queue:[индексы], qi, page, afterToo}
+function startWizard(queue,afterToo=false){W={queue,qi:0,page:0,afterToo};drawWiz()}
+const cur=()=>W.qi<W.queue.length?S.apts[W.queue[W.qi]]:null;
+function drawWiz(){
+ const a=cur();
+ if(!a)return drawAfterWiz();
+ show('wiz');
+ const p=PAGES[W.page],n=W.queue.length;
+ $('ttl').textContent=a.name||'Квартира '+(W.queue[W.qi]+1);
+ $('wStep').textContent=(n>1?`Квартира ${W.qi+1} из ${n} · `:'')+`шаг ${W.page+1} из ${PAGES.length}`;
+ $('wBar').style.width=((W.qi*PAGES.length+W.page+1)/(n*PAGES.length+(W.afterToo?1:0))*100)+'%';
+ let h=`<h2>${p.t}</h2>`;
+ if(p.f){
+  for(const [k,lab,ph,type] of p.f){
+   if(k==='row3'){h+=`<div class="two">${[['apt','Квартира №'],['entr','Подъезд'],['floor','Этаж']].map(([k2,l2])=>`<div><label for="f_${k2}">${l2}</label><input id="f_${k2}" data-k="${k2}" value="${esc(a.f[k2])}" inputmode="numeric"></div>`).join('')}</div>`;continue}
+   const v=k==='name'?a.name:a.f[k];
+   h+=`<label for="f_${k}">${lab}${ph?` <span>— ${esc(ph)}</span>`:''}</label>`;
+   h+=type==='area'?`<textarea id="f_${k}" data-k="${k}" rows="3">${esc(v)}</textarea>`:`<input id="f_${k}" data-k="${k}" value="${esc(v)}" type="${type==='tel'?'tel':type==='url'?'url':'text'}" autocomplete="off">`;
+  }
+  h+='<p class="note">Любое поле можно оставить пустым — оно не попадёт в сообщение.</p>';
+ }
+ if(p.media){h+=`<p>Добавьте видео, как дойти и открыть дверь, и фото подъезда, сейф-бокса. Они уйдут гостю первыми, текст — следом.</p><button class="pick" id="pickBtn" type="button">+ Выбрать фото и видео</button><div class="media" id="mediaBox"></div>`}
+ if(p.final){h+=`<p>Так гость увидит текст. Можно поправить прямо здесь.</p><textarea id="finalTxt" style="min-height:300px">${esc(textOf(a))}</textarea>${a.edited?'<button id="rebuild" type="button" style="width:100%;margin-top:8px">Собрать текст заново из ответов</button>':''}<p class="note">Вложений: ${a.media.length}</p>${S.apts.length>1?'<button class="danger" id="delApt" type="button">Удалить эту квартиру</button>':''}`}
+ $('wBody').innerHTML=h;
+ $('wBack').textContent=(W.page===0&&W.qi===0)?'Отмена':'Назад';
+ $('wNext').textContent=p.final?(W.qi<W.queue.length-1?'Следующая квартира':W.afterToo?'Дальше: после выезда':'Готово'):'Далее';
+ if(p.media){$('pickBtn').onclick=()=>{pickTarget=a.media;$('filePick').click()};drawMedia(a.media)}
+ if(p.final){
+  $('finalTxt').oninput=e=>{a.text=e.target.value;a.edited=true};
+  if($('rebuild'))$('rebuild').onclick=()=>{a.edited=false;a.text='';save();drawWiz()};
+  if($('delApt'))$('delApt').onclick=()=>confirmBox('Удалить «'+(a.name||'квартиру')+'»?','Удалить',()=>{S.apts.splice(W.queue[W.qi],1);save();renderHome()});
+ }
+ window.scrollTo(0,0);
+}
+function collect(){
+ const a=cur();if(!a)return;
+ for(const el of $('wBody').querySelectorAll('[data-k]')){const k=el.dataset.k,v=el.value.trim();if(k==='name')a.name=v;else a.f[k]=v}
+ if(!a.name&&a.f.addr)a.name=a.f.addr.split(',').slice(0,2).join(' ').replace(/улица|ул\.|проспект|пр\./gi,'').replace(/\s+/g,' ').trim();
+ save();
+}
+$('wNext').onclick=()=>{
+ if(!W)return;
+ if(!cur()){S.after.text=$('afterTxt').value;S.setup=true;save();W=null;toast('Готово! Всё сохранено');return renderHome()}
+ collect();
+ if(W.page<PAGES.length-1)W.page++;
+ else{W.qi++;W.page=0;if(W.qi>=W.queue.length&&!W.afterToo){S.setup=true;save();W=null;toast('Сохранено');return renderHome()}}
+ drawWiz();
+};
+$('wBack').onclick=()=>{
+ if(!W)return;
+ if(!cur()){S.after.text=$('afterTxt').value;save();if(!W.queue.length){W=null;return renderHome()}W.qi=W.queue.length-1;W.page=PAGES.length-1;return drawWiz()}
+ collect();
+ if(W.page>0)W.page--;
+ else if(W.qi>0){W.qi--;W.page=PAGES.length-1}
+ else{W=null;return S.setup||S.apts.some(a=>a.name)?(S.setup=true,save(),renderHome()):show('welcome')}
+ drawWiz();
+};
+function drawAfterWiz(){
+ $('ttl').textContent='После выезда';
+ $('wStep').textContent='Последний шаг';$('wBar').style.width='100%';
+ if(!S.after.text)S.after.text=DEFAULT_AFTER;
+ $('wBody').innerHTML=`<h2>Сообщение после выезда</h2><p>Одно сообщение для всех квартир. Ниже — пример, поменяйте под себя.</p><textarea id="afterTxt" style="min-height:260px">${esc(S.after.text)}</textarea><label>Фото и видео <span>— например, как сдать ключи</span></label><button class="pick" id="pickBtn" type="button">+ Выбрать фото и видео</button><div class="media" id="mediaBox"></div>`;
+ $('afterTxt').oninput=e=>{S.after.text=e.target.value;save()};
+ $('pickBtn').onclick=()=>{pickTarget=S.after.media;$('filePick').click()};
+ drawMedia(S.after.media);
+ $('wBack').textContent=W.queue.length?'Назад':'Отмена';$('wNext').textContent='Готово';
+ show('wiz');
+}
+
+/* ---------- фото и видео ---------- */
+let pickTarget=null,urls=[];
+$('filePick').onchange=e=>{
+ const files=[...e.target.files];e.target.value='';
+ if(!pickTarget||!files.length)return;
+ for(const f of files)pickTarget.push({id:uid(),name:f.name||('file'+Date.now()),type:f.type||'application/octet-stream',blob:f});
+ save();drawMedia(pickTarget);
+};
+function drawMedia(arr){
+ urls.forEach(URL.revokeObjectURL);urls=[];
+ const box=$('mediaBox');if(!box)return;
+ box.innerHTML=arr.map((m,i)=>{const u=URL.createObjectURL(m.blob);urls.push(u);
+  const vid=m.type.startsWith('video');
+  return `<div>${vid?`<video src="${u}#t=0.5" preload="metadata" muted playsinline></video>`:`<img src="${u}" alt="">`}<b>${i+1}${vid?' · видео':''}</b><button class="x" data-x="${i}" type="button" aria-label="Убрать">✕</button>${i?`<button class="l" data-l="${i}" type="button" aria-label="Раньше">←</button>`:''}</div>`}).join('');
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.x)arr.splice(+b.dataset.x,1);
+  if(b.dataset.l){const i=+b.dataset.l;[arr[i-1],arr[i]]=[arr[i],arr[i-1]]}
+  save();drawMedia(arr)};
+}
+
+/* ---------- отправка ---------- */
+const filesOf=media=>media.map(m=>new File([m.blob],m.name,{type:m.type}));
+async function shareData(d){
+ try{
+  if(d.files&&!(navigator.canShare&&navigator.canShare({files:d.files})))throw new Error('nofiles');
+  if(!navigator.share)throw new Error('noshare');
+  await navigator.share(d);return true;
+ }catch(e){
+  if(e.name==='AbortError')return false;
+  if(!d.files){copy(d.text);toast('Текст скопирован — вставьте его в чат');return false}
+  toast(e.message==='noshare'||e.message==='nofiles'?'Этот браузер не умеет отправлять файлы. Откройте приложение в Chrome.':'Не получилось: '+e.message);return false;
+ }
+}
+function copy(t){navigator.clipboard?.writeText(t).then(()=>toast('Текст скопирован'),()=>toast('Не удалось скопировать'))}
+function sendSheet(a){
+ const media=a?a.media:S.after.media,text=a?textOf(a):(S.after.text||DEFAULT_AFTER),name=a?(a.name||'Квартира'):'После выезда';
+ sheet(`<h3>${esc(name)}</h3><p class="sub">Выберите Макс или Telegram в списке приложений, затем нужный чат.</p>
+ ${media.length?`<button class="s1" id="sh1" type="button">1. Отправить фото и видео (${media.length})</button>`:''}
+ <button class="s2" id="sh2" type="button">${media.length?'2. ':''}Отправить текст</button>
+ <button id="shCopy" type="button">Скопировать текст</button>
+ <button id="shClose" type="button">Закрыть</button>`);
+ if($('sh1'))$('sh1').onclick=async()=>{if(await shareData({files:filesOf(media)})){$('sh1').textContent='✓ Фото и видео отправлены';$('sh2').focus()}};
+ $('sh2').onclick=async()=>{if(await shareData({text}))closeSheet()};
+ $('shCopy').onclick=()=>copy(text);
+ $('shClose').onclick=closeSheet;
+}
+function preview(a){
+ sheet(`<h3>${esc(a.name||'Квартира')}</h3><p class="sub">Так это увидит гость</p><div class="media" id="mediaBox"></div><div class="pv">${esc(textOf(a))}</div><button class="s2" id="pvSend" type="button">Отправить</button><button id="pvEdit" type="button">Изменить</button><button id="shClose" type="button">Закрыть</button>`);
+ drawMedia(a.media);$('mediaBox').querySelectorAll('button').forEach(b=>b.remove());
+ $('mediaBox').querySelectorAll('video').forEach(v=>{v.controls=true;v.muted=false});
+ $('pvSend').onclick=()=>{closeSheet();sendSheet(a)};
+ $('pvEdit').onclick=()=>{closeSheet();startWizard([S.apts.indexOf(a)])};
+ $('shClose').onclick=closeSheet;
+}
+function sheet(h){$('sheetBody').innerHTML=h;$('sheet').classList.remove('hide')}
+function closeSheet(){$('sheet').classList.add('hide');$('sheetBody').innerHTML=''}
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
+function confirmBox(q,yes,fn){sheet(`<h3>${esc(q)}</h3><button class="s1" id="cYes" type="button" style="background:#a33">${esc(yes)}</button><button id="shClose" type="button">Отмена</button>`);$('cYes').onclick=()=>{closeSheet();fn()};$('shClose').onclick=closeSheet}
+
+/* ---------- меню: копия и восстановление ---------- */
+$('menuBtn').onclick=()=>{
+ sheet(`<h3>Ещё</h3>
+ <button id="mAll" type="button">Пройти мастер заново по всем квартирам</button>
+ <button id="mAfter" type="button">Изменить «После выезда»</button>
+ <button id="mBak" type="button">Сохранить копию (на другой телефон)</button>
+ <button id="mRes" type="button">Восстановить из копии</button>
+ <button id="shClose" type="button">Закрыть</button>`);
+ $('mAll').onclick=()=>{closeSheet();startWizard(S.apts.map((_,i)=>i),true)};
+ $('mAfter').onclick=()=>{closeSheet();W={queue:[],qi:0,page:0,afterToo:true};drawAfterWiz()};
+ $('mBak').onclick=backup;$('mRes').onclick=()=>$('restorePick').click();
+ $('shClose').onclick=closeSheet;
+};
+const b64=blob=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(blob)});
+const packMedia=async arr=>Promise.all(arr.map(async m=>({...m,blob:undefined,data:await b64(m.blob)})));
+async function backup(){
+ toast('Готовлю копию…');
+ const out={v:1,apts:await Promise.all(S.apts.map(async a=>({...a,media:await packMedia(a.media)}))),after:{text:S.after.text,media:await packMedia(S.after.media)}};
+ const file=new File([JSON.stringify(out)],'instrukcii-kopiya.json',{type:'application/json'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+ const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=file.name;document.body.append(l);l.click();l.remove();
+}
+const unpack=async arr=>Promise.all((arr||[]).map(async m=>({id:m.id,name:m.name,type:m.type,blob:await (await fetch(m.data)).blob()})));
+$('restorePick').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());
+  S={setup:true,apts:await Promise.all(d.apts.map(async a=>({...a,media:await unpack(a.media)}))),after:{text:d.after?.text||'',media:await unpack(d.after?.media)}};
+  await save();closeSheet();renderHome();toast('Восстановлено');
+ }catch(err){toast('Это не похоже на копию инструкций')}
+};
+
+/* ---------- запуск ---------- */
+(async()=>{
+ try{db=await openDB();const s=await dbGet('state');if(s)S=s;navigator.storage?.persist?.()}
+ catch(e){toast('Память телефона недоступна — данные не сохранятся')}
+ if(S.setup&&S.apts.length)renderHome();else show('welcome');
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+}
+</script>
+</body>
+</html>
