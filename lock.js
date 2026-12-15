@@ -22,12 +22,12 @@
   function show(msg){
     if(!box){
       box=document.createElement('div');box.id='lk';
-      box.innerHTML=`<header><h1>Инструкции гостям</h1></header><div class="bx"><div class="cd"><h2>Введите код доступа</h2><p>Код выдаёт владелец сервиса. Его нужно ввести один раз.</p><form id="lkF"><input id="lkI" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" aria-label="Код доступа"><button id="lkB" type="submit">Войти</button></form><p class="er" id="lkE" role="alert"></p><p class="ct" id="lkC"></p></div></div>`;
+      box.innerHTML=`<header><h1>Инструкции гостям</h1></header><div class="bx"><div class="cd"><h2>Введите код доступа</h2><p>Код выдаёт владелец сервиса. Его нужно ввести один раз.</p><form id="lkF"><input id="lkI" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Код" inputmode="text" aria-label="Код доступа"><button id="lkB" type="submit">Войти</button></form><p class="er" id="lkE" role="alert"></p><p class="ct" id="lkC"></p></div></div>`;
       document.body.append(box);
       box.querySelector('#lkF').addEventListener('submit',async e=>{
         e.preventDefault();
         const b=box.querySelector('#lkB'),c=norm(box.querySelector('#lkI').value);
-        if(c.length<8){err('Введите код полностью');return}
+        if(c.length<4){err('Введите код полностью');return}
         b.disabled=true;b.textContent='Проверяю…';
         const r=await check(c,true);
         b.disabled=false;b.textContent='Войти';
